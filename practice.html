@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>World of Supercars</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</head>
+<body>
+
+<!-- N -->
+<nav class="navbar">
+  <div id="logo">SuperCar World</div>
+
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#cars">Cars</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#form">Register</a></li>
+  </ul>
+
+  <button id="modeToggle">🌙</button>
+</nav>
+
+<!-- H -->
+<section id="home" class="hero">
+  <div class="overlay"></div>
+  <div class="hero-text">
+    <h1>WELCOME TO WORLD OF CARS</h1>
+    <p>Explore Speed, Luxury & Power</p>
+  </div>
+</section>
+
+<!-- A -->
+<section id="about" class="section">
+  <h2>About Us</h2>
+  <p>This website provides knowledge about the world’s top supercars.</p>
+
+  <div class="about-grid">
+    <div class="box">Mission: Inspire car lovers</div>
+    <div class="box">Vision: Best car platform</div>
+    <div class="box">Quality: Premium content</div>
+  </div>
+</section>
+
+<!-- C -->
+<section id="cars" class="section dark-section">
+  <h2>Super Cars Collection</h2>
+
+  <div class="car-container">
+
+    <div class="car-card">
+      <img src="lambo.jpg">
+      <h3>Lamborghini</h3>
+      <p>Speed: 350 km/h | V12 Engine</p>
+    </div>
+
+    <div class="car-card">
+      <img src="feraai.jpg">
+      <h3>Ferrari</h3>
+      <p>Speed: 340 km/h | V8 Engine</p>
+    </div>
+
+    <div class="car-card">
+      <img src="bugati.jpg">
+      <h3>Bugatti</h3>
+      <p>Speed: 420 km/h | W16 Engine</p>
+    </div>
+
+    <div class="car-card">
+      <img src="mcleran.jpg">
+      <h3>McLaren</h3>
+      <p>Speed: 330 km/h | Twin Turbo</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- C -->
+<section id="contact" class="section">
+  <h2>Contact Us</h2>
+  <p>Email: supercar@gmail.com</p>
+  <p>Phone: +91 9999999999</p>
+</section>
+
+<!-- F -->
+<section id="form" class="section dark-section">
+  <h2>Register for Car Classes</h2>
+
+  <form id="regForm">
+    <input type="text" placeholder="Full Name" required>
+    <input type="email" placeholder="Email" required>
+    <input type="text" placeholder="Phone" required>
+
+    <select required>
+      <option>Select Car Brand</option>
+      <option>Lamborghini</option>
+      <option>Ferrari</option>
+      <option>Bugatti</option>
+    </select>
+
+    <textarea placeholder="Message"></textarea>
+
+    <button type="submit">Register</button>
+  </form>
+</section>
+
+<!-- FOT -->
+<footer>
+  <p>© 2026 SuperCar World</p>
+</footer>
+
+
+
+
+
+<script>
+
+
+$(".nav-links a").click(function(e){
+  e.preventDefault();
+  let target = $(this).attr("href");
+
+  $('html, body').animate({
+    scrollTop: $(target).offset().top - 70
+  }, 800);
+});
+
+
+
+$("#modeToggle").click(function(){
+  $("body").toggleClass("dark");
+});
+
+
+
+
+$("#regForm").submit(function(e){
+  e.preventDefault();
+  alert("Registration Successful 🚀");
+});
+
+
+
+$(window).scroll(function(){
+  $(".section").each(function(){
+    let top = $(this).offset().top - $(window).scrollTop();
+
+    if(top < 500){
+      $(this).css({
+        opacity: "1",
+        transform: "translateY(0px)"
+      });
+    }
+  });
+});
+
+
+
+$(".section").css({
+  opacity: "0",
+  transform: "translateY(50px)",
+  transition: "0.5s"
+});
+
+</script>
+
+</body>
+</html>
